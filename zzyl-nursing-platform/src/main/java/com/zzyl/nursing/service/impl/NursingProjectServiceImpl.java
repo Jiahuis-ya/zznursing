@@ -2,11 +2,11 @@ package com.zzyl.nursing.service.impl;
 
 import java.util.Arrays;
 import java.util.List;
-
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zzyl.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+
 import com.zzyl.nursing.mapper.NursingProjectMapper;
 import com.zzyl.nursing.domain.NursingProject;
 import com.zzyl.nursing.service.INursingProjectService;
@@ -15,7 +15,7 @@ import com.zzyl.nursing.service.INursingProjectService;
  * 护理项目Service业务层处理
  * 
  * @author Joyce
- * @date 2026-06-27
+ * @date 2026-06-30
  */
 @Service
 public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper, NursingProject> implements INursingProjectService
@@ -32,7 +32,6 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     @Override
     public NursingProject selectNursingProjectById(Long id)
     {
-        // return nursingProjectMapper.selectNursingProjectById(id);
         return getById(id);
     }
 
@@ -58,7 +57,6 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     public int insertNursingProject(NursingProject nursingProject)
     {
         nursingProject.setCreateTime(DateUtils.getNowDate());
-        // return nursingProjectMapper.insertNursingProject(nursingProject);
         return save(nursingProject) ? 1 : 0;
     }
 
@@ -72,7 +70,6 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     public int updateNursingProject(NursingProject nursingProject)
     {
         nursingProject.setUpdateTime(DateUtils.getNowDate());
-        // return nursingProjectMapper.updateNursingProject(nursingProject);
         return updateById(nursingProject) ? 1 : 0;
     }
 
@@ -85,8 +82,6 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     @Override
     public int deleteNursingProjectByIds(Long[] ids)
     {
-        // return nursingProjectMapper.deleteNursingProjectByIds(ids);
-        // mybatis-plus需要Collection<?>集合，ids是一个数组，所以要用Arrays.asList转换成集合
         return removeByIds(Arrays.asList(ids)) ? 1 : 0;
     }
 
@@ -99,7 +94,6 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     @Override
     public int deleteNursingProjectById(Long id)
     {
-        // return nursingProjectMapper.deleteNursingProjectById(id);
         return removeById(id) ? 1 : 0;
     }
 }
