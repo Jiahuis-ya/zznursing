@@ -35,13 +35,13 @@ import com.zzyl.common.core.domain.TreeEntity;
 ## 定义Java类，继承自BaseEntity或TreeEntity
 public class ${ClassName} extends ${Entity}
 {
-    ## 序列化版本ID
+## 序列化版本ID
     private static final long serialVersionUID = 1L;
 
 ## 循环定义类中的属性
 #foreach ($column in $columns)
 #if(!$table.isSuperColumn($column.javaField))
-    ## 添加属性的注释
+## 添加属性的注释
     /** $column.columnComment */
 #if($column.list)
 #set($parentheseIndex=$column.columnComment.indexOf("（"))
@@ -51,18 +51,18 @@ public class ${ClassName} extends ${Entity}
 #set($comment=$column.columnComment)
 #end
 #if($parentheseIndex != -1)
-    ## 如果属性名中有括号，则截取括号前的内容作为Excel注解的名字
+## 如果属性名中有括号，则截取括号前的内容作为Excel注解的名字
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
 ## 如果是日期类型，添加JSON格式化注解
 #elseif($column.javaType == 'Date')
     @JsonFormat(pattern = "yyyy-MM-dd")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
 #else
-    ## 其他情况直接添加Excel注解
+## 其他情况直接添加Excel注解
     @Excel(name = "${comment}")
 #end
 #end
-    ## 定义属性
+## 定义属性
     private $column.javaType $column.javaField;
 
 #end
@@ -108,7 +108,7 @@ public class ${ClassName} extends ${Entity}
 ##    }
 ##
 ###end
-    ## 重写toString方法
+## 重写toString方法
 ##     @Override
 ##     public String toString() {
 ##         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
