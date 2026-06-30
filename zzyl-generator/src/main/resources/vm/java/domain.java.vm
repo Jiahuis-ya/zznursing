@@ -1,10 +1,16 @@
+## Velocity模板开始，定义包名
 package ${packageName}.domain;
 
+## 循环导入所需的类库
 #foreach ($import in $importList)
 import ${import};
 #end
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
+## 导入其他必要的类库
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+## import org.apache.commons.lang3.builder.ToStringBuilder;
+## import org.apache.commons.lang3.builder.ToStringStyle;
 import com.zzyl.common.annotation.Excel;
 #if($table.crud || $table.sub)
 import com.zzyl.common.core.domain.BaseEntity;
@@ -23,12 +29,19 @@ import com.zzyl.common.core.domain.TreeEntity;
 #elseif($table.tree)
 #set($Entity="TreeEntity")
 #end
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+## 定义Java类，继承自BaseEntity或TreeEntity
 public class ${ClassName} extends ${Entity}
 {
+    ## 序列化版本ID
     private static final long serialVersionUID = 1L;
 
+## 循环定义类中的属性
 #foreach ($column in $columns)
 #if(!$table.isSuperColumn($column.javaField))
+    ## 添加属性的注释
     /** $column.columnComment */
 #if($column.list)
 #set($parentheseIndex=$column.columnComment.indexOf("（"))
@@ -38,68 +51,78 @@ public class ${ClassName} extends ${Entity}
 #set($comment=$column.columnComment)
 #end
 #if($parentheseIndex != -1)
+    ## 如果属性名中有括号，则截取括号前的内容作为Excel注解的名字
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
+## 如果是日期类型，添加JSON格式化注解
 #elseif($column.javaType == 'Date')
     @JsonFormat(pattern = "yyyy-MM-dd")
     @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
 #else
+    ## 其他情况直接添加Excel注解
     @Excel(name = "${comment}")
 #end
 #end
+    ## 定义属性
     private $column.javaType $column.javaField;
 
 #end
 #end
-#if($table.sub)
-    /** $table.subTable.functionName信息 */
-    private List<${subClassName}> ${subclassName}List;
-
-#end
-#foreach ($column in $columns)
-#if(!$table.isSuperColumn($column.javaField))
-#if($column.javaField.length() > 2 && $column.javaField.substring(1,2).matches("[A-Z]"))
-#set($AttrName=$column.javaField)
-#else
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
-#end
-    public void set${AttrName}($column.javaType $column.javaField) 
-    {
-        this.$column.javaField = $column.javaField;
-    }
-
-    public $column.javaType get${AttrName}() 
-    {
-        return $column.javaField;
-    }
-
-#end
-#end
-#if($table.sub)
-    public List<${subClassName}> get${subClassName}List()
-    {
-        return ${subclassName}List;
-    }
-
-    public void set${subClassName}List(List<${subClassName}> ${subclassName}List)
-    {
-        this.${subclassName}List = ${subclassName}List;
-    }
-
-#end
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-#foreach ($column in $columns)
-#if($column.javaField.length() > 2 && $column.javaField.substring(1,2).matches("[A-Z]"))
-#set($AttrName=$column.javaField)
-#else
-#set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
-#end
-            .append("${column.javaField}", get${AttrName}())
-#end
-#if($table.sub)
-            .append("${subclassName}List", get${subClassName}List())
-#end
-            .toString();
-    }
+## 如果是子表，添加子表的集合属性
+###if($table.sub)
+##    /** $table.subTable.functionName信息 */
+##    private List<${subClassName}> ${subclassName}List;
+##
+###end
+## 生成getter和setter方法
+###foreach ($column in $columns)
+###if(!$table.isSuperColumn($column.javaField))
+###if($column.javaField.length() > 2 && $column.javaField.substring(1,2).matches("[A-Z]"))
+###set($AttrName=$column.javaField)
+###else
+###set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+###end
+## setter方法
+##     public void set${AttrName}($column.javaType $column.javaField)
+##     {
+##         this.$column.javaField = $column.javaField;
+##     }
+##
+##     ## getter方法
+##     public $column.javaType get${AttrName}()
+##     {
+##         return $column.javaField;
+##     }
+##
+## #end
+## #end
+## 如果是子表，生成子表集合的getter和setter方法
+###if($table.sub)
+##    public List<${subClassName}> get${subClassName}List()
+##    {
+##        return ${subclassName}List;
+##    }
+##
+##    public void set${subClassName}List(List<${subClassName}> ${subclassName}List)
+##    {
+##        this.${subclassName}List = ${subclassName}List;
+##    }
+##
+###end
+    ## 重写toString方法
+##     @Override
+##     public String toString() {
+##         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+## #foreach ($column in $columns)
+## #if($column.javaField.length() > 2 && $column.javaField.substring(1,2).matches("[A-Z]"))
+## #set($AttrName=$column.javaField)
+## #else
+## #set($AttrName=$column.javaField.substring(0,1).toUpperCase() + ${column.javaField.substring(1)})
+## #end
+##             .append("${column.javaField}", get${AttrName}())
+## #end
+## #if($table.sub)
+##             .append("${subclassName}List", get${subClassName}List())
+## #end
+##             .toString();
+##     }
 }
