@@ -36,6 +36,8 @@
         <spring-security.version>5.7.12</spring-security.version>
         <spring-framework.version>5.3.39</spring-framework.version>
         <lombok.version>1.18.22</lombok.version>
+        <!-- 新增MyBatis-Plus版本，适配SpringBoot 2.5.15 -->
+        <mybatis-plus-spring-boot.version>3.5.2</mybatis-plus-spring-boot.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -231,6 +233,18 @@
                 <groupId>org.projectlombok</groupId>
                 <artifactId>lombok</artifactId>
                 <version>${lombok.version}</version>
+            </dependency>
+
+            <!-- MyBatis-Plus 增强CRUD -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-annotation</artifactId>
+                <version>${mybatis-plus-spring-boot.version}</version>
             </dependency>
 
 
