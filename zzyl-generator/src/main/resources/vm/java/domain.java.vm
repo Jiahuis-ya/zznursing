@@ -57,9 +57,9 @@ public class ${ClassName} extends ${Entity}
 ## 如果属性名中有括号，则截取括号前的内容作为Excel注解的名字
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
 ## 如果是日期类型，添加JSON格式化注解
-#elseif($column.javaType == 'Date')
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
+#elseif($column.javaType == 'Date' || $column.javaType == 'LocalDateTime')
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
 #else
 ## 其他情况直接添加Excel注解
     @Excel(name = "${comment}")
