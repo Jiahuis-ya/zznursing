@@ -6,6 +6,8 @@ package ${packageName}.domain;
 import ${import};
 #end
 ## 导入其他必要的类库
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -32,6 +34,7 @@ import com.zzyl.common.core.domain.TreeEntity;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@ApiModel(value="${ClassName}对象",description="${functionName}")
 ## 定义Java类，继承自BaseEntity或TreeEntity
 public class ${ClassName} extends ${Entity}
 {
@@ -62,6 +65,7 @@ public class ${ClassName} extends ${Entity}
     @Excel(name = "${comment}")
 #end
 #end
+    @ApiModelProperty("${column.columnComment}")
 ## 定义属性
     private $column.javaType $column.javaField;
 

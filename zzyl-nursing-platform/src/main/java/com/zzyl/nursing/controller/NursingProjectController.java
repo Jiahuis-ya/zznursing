@@ -28,7 +28,7 @@ import com.zzyl.common.core.page.TableDataInfo;
  * 护理项目Controller
  * 
  * @author Joyce
- * @date 2026-06-27
+ * @date 2026-07-01
  */
 @Api("护理项目管理")
 @RestController
@@ -42,18 +42,9 @@ public class NursingProjectController extends BaseController
      * 查询护理项目列表
      */
     @ApiOperation("查询护理项目列表")
-    @ApiImplicitParams({
-            @ApiImplicitParam(
-                    name = "nursingProject",
-                    value = "查询条件对象",
-                    required = true,
-                    dataType = "NursingProject",
-                    paramType = "query"
-            )
-    })
     @PreAuthorize("@ss.hasPermi('nursing:project:list')")
     @GetMapping("/list")
-    public TableDataInfo<List<NursingProject>> list(NursingProject nursingProject)
+    public TableDataInfo<List<NursingProject>> list(@ApiParam("查询条件对象") NursingProject nursingProject)
     {
         startPage();
         List<NursingProject> list = nursingProjectService.selectNursingProjectList(nursingProject);
@@ -67,7 +58,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:export')")
     @Log(title = "护理项目", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, NursingProject nursingProject)
+    public void export(HttpServletResponse response, @ApiParam("导出的查询条件") NursingProject nursingProject)
     {
         List<NursingProject> list = nursingProjectService.selectNursingProjectList(nursingProject);
         ExcelUtil<NursingProject> util = new ExcelUtil<NursingProject>(NursingProject.class);
@@ -104,7 +95,7 @@ public class NursingProjectController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:project:edit')")
     @Log(title = "护理项目", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody @ApiParam("修改后的护理项目对象") NursingProject nursingProject)
+    public AjaxResult edit(@RequestBody @ApiParam("修改的护理项目对象")  NursingProject nursingProject)
     {
         return toAjax(nursingProjectService.updateNursingProject(nursingProject));
     }
