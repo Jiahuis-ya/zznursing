@@ -362,31 +362,42 @@ public class GenTableServiceImpl implements IGenTableService
 
     /**
      * 查询表信息并生成代码
+     *
+     *  * 生成代码
+     *  * @param tableName 表名
+     *  * @param zip       压缩输出流
      */
     private void generatorCode(String tableName, ZipOutputStream zip)
     {
-        // 查询表信息
+        // 查询表信息(查询gen_table和gen_table_column这两张表获取到表的信息，把信息封装到table中)
         GenTable table = genTableMapper.selectGenTableByName(tableName);
         // 设置主子表信息
         setSubTable(table);
         // 设置主键列信息
         setPkColumn(table);
-
+        // 初始化Velocity模板引擎
         VelocityInitializer.initVelocity();
-
+        // 通过这个context剩下文对象封装了表中信息（gen_table和gen_table_column），这两张表的字段信息以及其他的一些信息
+        // context封装的是数据模型
+        // 准备Velocity上下文   获取该表的详细数据，并设置模板所需要的数据模型
         VelocityContext context = VelocityUtils.prepareContext(table);
 
-        // 获取模板列表
+        // 获取模板列表（getTemplateList：获取模版信息）
+        // templates获取到的是list集合，维护了很多个模版文件，将多个模版文件统一封装到list集合中
+        // 获取模板列表   读取resources/vm目录中的定义的模板文件
         List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory(), table.getTplWebType());
+        // 遍历模版（遍历完所有模版之后，就可以拿到zip包中的每一个文件。最后再把这个zip包输出出去就可以了）
         for (String template : templates)
         {
             // 渲染模板
             StringWriter sw = new StringWriter();
             Template tpl = Velocity.getTemplate(template, Constants.UTF8);
+            // 将数据合并到模版当中，在通过sw对象把它写出去，最终写出一个zip包
+            // 合并模板和数据模型
             tpl.merge(context, sw);
             try
             {
-                // 添加到zip
+                // 将渲染结果添加到zip文件
                 zip.putNextEntry(new ZipEntry(VelocityUtils.getFileName(template, table)));
                 IOUtils.write(sw.toString(), zip, Constants.UTF8);
                 IOUtils.closeQuietly(sw);
@@ -395,6 +406,7 @@ public class GenTableServiceImpl implements IGenTableService
             }
             catch (IOException e)
             {
+                // 记录日志
                 log.error("渲染模板失败，表名：" + table.getTableName(), e);
             }
         }
