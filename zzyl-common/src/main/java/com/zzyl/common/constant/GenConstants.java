@@ -117,4 +117,10 @@ public class GenConstants
 
     /** 需要 */
     public static final String REQUIRE = "1";
+
+    /** MySql tinyint 类型 */
+    public static final String MYSQL_TINYINT = "tinyint";
+
+    /** MySql int 类型 */
+    public static final String MYSQL_INT = "int";
 }
