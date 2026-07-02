@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * 护理项目Service接口
  * 
  * @author Joyce
- * @date 2026-06-30
+ * @date 2026-07-02
  */
 public interface INursingProjectService extends IService<NursingProject>
 {

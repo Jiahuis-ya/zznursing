@@ -13,7 +13,7 @@ import com.zzyl.common.core.domain.BaseEntity;
  * 护理项目对象 nursing_project
  * 
  * @author Joyce
- * @date 2026-07-01
+ * @date 2026-07-02
  */
 @Data
 @NoArgsConstructor

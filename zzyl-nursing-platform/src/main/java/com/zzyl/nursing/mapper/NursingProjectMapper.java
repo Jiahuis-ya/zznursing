@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 护理项目Mapper接口
  * 
  * @author Joyce
- * @date 2026-06-30
+ * @date 2026-07-02
  */
 @Mapper
 public interface NursingProjectMapper extends BaseMapper<NursingProject>
