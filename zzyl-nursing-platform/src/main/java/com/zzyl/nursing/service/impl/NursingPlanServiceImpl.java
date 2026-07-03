@@ -94,13 +94,27 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
     /**
      * 修改护理计划
      * 
-     * @param nursingPlan 护理计划
+     * @param dto 护理计划
      * @return 结果
      */
     @Override
-    public int updateNursingPlan(NursingPlan nursingPlan)
+    @Transactional(rollbackFor = Exception.class)
+    public int updateNursingPlan(NursingPlanDto dto)
     {
-        return updateById(nursingPlan) ? 1 : 0;
+        // 判断dto中的护理项目是否为空，如果不为空，先删除护理计划关联的所有护理项目，再重新批量保存最新的关联
+        if (dto.getProjectPlans() != null && !dto.getProjectPlans().isEmpty()) {
+            // 删除护理计划对应的护理项目列表
+            nursingProjectPlanMapper.deleteByNursingPlanId(dto.getId());
+
+            // 批量保存护理计划关联的护理项目
+            nursingProjectPlanMapper.batchInsert(dto.getProjectPlans(), dto.getId());
+        }
+
+        NursingPlan nursingPlan = new NursingPlan();
+        BeanUtils.copyProperties(dto, nursingPlan);
+
+        // 修改护理计划
+        return nursingPlanMapper.updateById(nursingPlan);
     }
 
     /**

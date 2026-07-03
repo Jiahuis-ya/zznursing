@@ -4,6 +4,7 @@ import java.util.List;
 import com.zzyl.nursing.domain.NursingProjectPlan;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zzyl.nursing.vo.NursingProjectPlanVo;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -72,4 +73,7 @@ public interface NursingProjectPlanMapper extends BaseMapper<NursingProjectPlan>
      * @return
      */
     List<NursingProjectPlanVo> selectByNursingPlanId(@Param("planId") Long planId);
+
+    @Delete("delete from nursing_project_plan where plan_id = #{planId}")
+    void deleteByNursingPlanId(@Param("planId") Long planId);
 }
