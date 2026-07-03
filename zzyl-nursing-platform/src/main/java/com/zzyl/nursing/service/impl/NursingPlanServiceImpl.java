@@ -3,6 +3,9 @@ package com.zzyl.nursing.service.impl;
 import java.util.Arrays;
 import java.util.List;
 import com.zzyl.common.utils.DateUtils;
+import com.zzyl.common.utils.bean.BeanUtils;
+import com.zzyl.nursing.dto.NursingPlanDto;
+import com.zzyl.nursing.mapper.NursingProjectPlanMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -10,6 +13,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zzyl.nursing.mapper.NursingPlanMapper;
 import com.zzyl.nursing.domain.NursingPlan;
 import com.zzyl.nursing.service.INursingPlanService;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 护理计划Service业务层处理
@@ -22,6 +26,9 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
 {
     @Autowired
     private NursingPlanMapper nursingPlanMapper;
+
+    @Autowired
+    private NursingProjectPlanMapper nursingProjectPlanMapper;
 
     /**
      * 查询护理计划
@@ -50,13 +57,24 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
     /**
      * 新增护理计划
      * 
-     * @param nursingPlan 护理计划
+     * @param dto 护理计划
      * @return 结果
      */
     @Override
-    public int insertNursingPlan(NursingPlan nursingPlan)
+    @Transactional(rollbackFor = Exception.class) // 让任何类型的异常都能进行回滚
+    public int insertNursingPlan(NursingPlanDto dto)
     {
-        return save(nursingPlan) ? 1 : 0;
+
+    //     保存护理计划
+        NursingPlan nursingPlan = new NursingPlan();
+        BeanUtils.copyProperties(dto, nursingPlan);
+        nursingPlan.setCreateTime(DateUtils.getNowDate());
+
+        nursingPlanMapper.insert(nursingPlan);
+
+    //     2.批量保存护理计划和护理项目的对应关系
+        int count = nursingProjectPlanMapper.batchInsert(dto.getProjectPlans(), nursingPlan.getId());
+        return count == 0 ? 0 : 1;
     }
 
     /**
