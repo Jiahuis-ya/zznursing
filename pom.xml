@@ -38,6 +38,7 @@
         <lombok.version>1.18.22</lombok.version>
         <!-- 新增MyBatis-Plus版本，适配SpringBoot 2.5.15 -->
         <mybatis-plus-spring-boot.version>3.5.2</mybatis-plus-spring-boot.version>
+        <aliyun.sdk.oss>3.17.4</aliyun.sdk.oss>
     </properties>
 
     <!-- 依赖声明 -->
@@ -228,6 +229,13 @@
                 <version>${zzyl.version}</version>
             </dependency>
 
+            <!-- OSS模块 -->
+            <dependency>
+                <groupId>com.zzyl</groupId>
+                <artifactId>zzyl-oss</artifactId>
+                <version>${zzyl.version}</version>
+            </dependency>
+
             <!--lombok-->
             <dependency>
                 <groupId>org.projectlombok</groupId>
@@ -247,6 +255,12 @@
                 <version>${mybatis-plus-spring-boot.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun.sdk.oss}</version>
+            </dependency>
+
 
         </dependencies>
     </dependencyManagement>
@@ -259,6 +273,7 @@
         <module>zzyl-generator</module>
         <module>zzyl-common</module>
         <module>zzyl-nursing-platform</module>
+        <module>zzyl-oss</module>
     </modules>
     <packaging>pom</packaging>
 
