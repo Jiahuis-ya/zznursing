@@ -5,6 +5,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.zzyl.common.core.domain.R;
 import com.zzyl.nursing.dto.NursingPlanDto;
+import com.zzyl.nursing.vo.NursingPlanVo;
 import io.swagger.annotations.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -72,7 +73,7 @@ public class NursingPlanController extends BaseController
     @ApiOperation("获取护理计划详细信息")
     @PreAuthorize("@ss.hasPermi('nursing:plan:query')")
     @GetMapping(value = "/{id}")
-    public R<NursingPlan> getInfo(@PathVariable("id") @ApiParam("护理计划ID") Long id)
+    public R<NursingPlanVo> getInfo(@PathVariable("id") @ApiParam("护理计划ID") Long id)
     {
         return R.ok(nursingPlanService.selectNursingPlanById(id));
     }

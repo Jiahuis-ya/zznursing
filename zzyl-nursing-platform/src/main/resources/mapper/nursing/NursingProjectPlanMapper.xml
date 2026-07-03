@@ -37,6 +37,18 @@
         <include refid="selectNursingProjectPlanVo"/>
         where id = #{id}
     </select>
+    <select id="selectByNursingPlanId" resultType="com.zzyl.nursing.vo.NursingProjectPlanVo">
+        select id,
+               plan_id,
+               project_id,
+               execute_time,
+               execute_cycle,
+               execute_frequency,
+               create_time,
+               create_by
+        from nursing_project_plan
+        where plan_id = #{planId}
+    </select>
 
     <insert id="insertNursingProjectPlan" parameterType="NursingProjectPlan" useGeneratedKeys="true" keyProperty="id">
         insert into nursing_project_plan

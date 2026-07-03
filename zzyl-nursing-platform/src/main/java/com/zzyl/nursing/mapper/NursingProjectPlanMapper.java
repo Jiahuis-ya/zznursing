@@ -3,6 +3,7 @@ package com.zzyl.nursing.mapper;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingProjectPlan;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zzyl.nursing.vo.NursingProjectPlanVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -64,4 +65,11 @@ public interface NursingProjectPlanMapper extends BaseMapper<NursingProjectPlan>
     public int deleteNursingProjectPlanByIds(Long[] ids);
 
     int batchInsert(@Param("list") List<NursingProjectPlan> projectPlans, @Param("planId") Long planId);
+
+    /**
+     * 根据护理计划id查询关联的护理项目列表
+     * @param planId
+     * @return
+     */
+    List<NursingProjectPlanVo> selectByNursingPlanId(@Param("planId") Long planId);
 }

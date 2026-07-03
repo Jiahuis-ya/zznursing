@@ -6,6 +6,8 @@ import com.zzyl.common.utils.DateUtils;
 import com.zzyl.common.utils.bean.BeanUtils;
 import com.zzyl.nursing.dto.NursingPlanDto;
 import com.zzyl.nursing.mapper.NursingProjectPlanMapper;
+import com.zzyl.nursing.vo.NursingPlanVo;
+import com.zzyl.nursing.vo.NursingProjectPlanVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -37,9 +39,21 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
      * @return 护理计划
      */
     @Override
-    public NursingPlan selectNursingPlanById(Long id)
+    public NursingPlanVo selectNursingPlanById(Long id)
     {
-        return getById(id);
+         // 1.根据id查询护理计划
+        NursingPlan nursingPlan = nursingPlanMapper.selectById(id);
+
+        // 2.根据护理计划id查询关联的所有护理项目
+        List<NursingProjectPlanVo> projectPlans = nursingProjectPlanMapper.selectByNursingPlanId(id);
+
+        // 3.将两部分信息合并到一个对象中返回
+        NursingPlanVo nursingPlanVo = new NursingPlanVo();
+
+        BeanUtils.copyProperties(nursingPlan, nursingPlanVo);
+        nursingPlanVo.setProjectPlans(projectPlans);
+
+        return nursingPlanVo;
     }
 
     /**

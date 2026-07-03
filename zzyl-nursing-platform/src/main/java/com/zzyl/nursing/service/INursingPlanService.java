@@ -4,6 +4,7 @@ import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.zzyl.nursing.dto.NursingPlanDto;
+import com.zzyl.nursing.vo.NursingPlanVo;
 
 /**
  * 护理计划Service接口
@@ -19,7 +20,7 @@ public interface INursingPlanService extends IService<NursingPlan>
      * @param id 护理计划主键
      * @return 护理计划
      */
-    public NursingPlan selectNursingPlanById(Long id);
+    public NursingPlanVo selectNursingPlanById(Long id);
 
     /**
      * 查询护理计划列表
