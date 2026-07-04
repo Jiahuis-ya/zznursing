@@ -63,7 +63,7 @@ public interface INursingProjectService extends IService<NursingProject>
 
     /**
      * 查询所有护理项目
-     * @return
+     * @return  护理项目列表
      */
-    List<NursingProjectVo> selectAll();
+    List<NursingProjectVo> getAll();
 }

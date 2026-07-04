@@ -6,7 +6,9 @@ import javax.servlet.http.HttpServletResponse;
 import com.zzyl.common.core.domain.R;
 import com.zzyl.nursing.dto.NursingPlanDto;
 import com.zzyl.nursing.vo.NursingPlanVo;
-import io.swagger.annotations.*;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -60,7 +62,7 @@ public class NursingPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:plan:export')")
     @Log(title = "护理计划", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, @ApiParam("导出的查询条件") NursingPlan nursingPlan)
+    public void export(@ApiParam("导出的查询条件") HttpServletResponse response, NursingPlan nursingPlan)
     {
         List<NursingPlan> list = nursingPlanService.selectNursingPlanList(nursingPlan);
         ExcelUtil<NursingPlan> util = new ExcelUtil<NursingPlan>(NursingPlan.class);
@@ -109,8 +111,18 @@ public class NursingPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:plan:remove')")
     @Log(title = "护理计划", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{id}")
-    public AjaxResult remove(@PathVariable @ApiParam("要删除的护理计划ID数组") Long id)
+    public AjaxResult remove(@PathVariable @ApiParam("要删除的护理计划ID") Long id)
     {
         return toAjax(nursingPlanService.deleteNursingPlanById(id));
+    }
+
+    /**
+     * 查询所有护理计划
+     */
+    @GetMapping("/all")
+    @ApiOperation(value = "获取所有护理计划")
+    public R<List<NursingPlan>> listAll()
+    {
+        return R.ok(nursingPlanService.getAllNursingPlans());
     }
 }

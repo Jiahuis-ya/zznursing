@@ -66,9 +66,8 @@ public interface NursingProjectMapper extends BaseMapper<NursingProject>
 
     /**
      * 查询所有护理项目
-     *
-     * @return 护理项目列表
+     * @return  护理项目列表
      */
-    @Select("select id value,name label from nursing_project where status = 1 ")
-    List<NursingProjectVo> selectAll();
+    @Select("select name label, id value from nursing_project where status = 1")
+    List<NursingProjectVo> getAll();
 }

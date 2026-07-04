@@ -68,8 +68,8 @@ public interface NursingProjectPlanMapper extends BaseMapper<NursingProjectPlan>
     int batchInsert(@Param("list") List<NursingProjectPlan> projectPlans, @Param("planId") Long planId);
 
     /**
-     * 根据护理计划id查询关联的护理项目列表
-     * @param planId
+     * 根据护理计划ID查询关联的护理项目列表
+     * @param planId    护理计划id
      * @return
      */
     List<NursingProjectPlanVo> selectByNursingPlanId(@Param("planId") Long planId);

@@ -78,12 +78,10 @@
         </trim>
     </insert>
     <insert id="batchInsert">
-        insert into nursing_project_plan (plan_id, project_id, execute_time, execute_cycle, execute_frequency,
-        create_time)
+        insert into nursing_project_plan (plan_id, project_id, execute_time, execute_cycle, execute_frequency, create_time, remark)
         values
-        <foreach collection="list" item="item" separator=",">
-            (#{planId}, #{item.projectId}, #{item.executeTime}, #{item.executeCycle}, #{item.executeFrequency},
-            sysdate())
+        <foreach item="item" collection="list" separator=",">
+            (#{planId}, #{item.projectId}, #{item.executeTime}, #{item.executeCycle}, #{item.executeFrequency}, sysdate(), #{item.remark})
         </foreach>
     </insert>
 

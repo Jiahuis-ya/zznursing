@@ -6,11 +6,10 @@ import com.zzyl.common.utils.DateUtils;
 import com.zzyl.nursing.vo.NursingProjectVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-
 import com.zzyl.nursing.mapper.NursingProjectMapper;
 import com.zzyl.nursing.domain.NursingProject;
 import com.zzyl.nursing.service.INursingProjectService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
 /**
  * 护理项目Service业务层处理
@@ -99,10 +98,10 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     /**
      * 查询所有护理项目
      *
-     * @return
+     * @return 护理项目列表
      */
     @Override
-    public List<NursingProjectVo> selectAll() {
-        return nursingProjectMapper.selectAll();
+    public List<NursingProjectVo> getAll() {
+        return nursingProjectMapper.getAll();
     }
 }
