@@ -17,7 +17,7 @@ import com.zzyl.common.core.domain.BaseEntity;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@ApiModel(value="NursingPlan对象",description="护理计划")
+@ApiModel(value="NursingPlan对象", description="护理计划")
 public class NursingPlan extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
