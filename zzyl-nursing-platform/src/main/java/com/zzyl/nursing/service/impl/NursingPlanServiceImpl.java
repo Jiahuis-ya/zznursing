@@ -136,8 +136,12 @@ public class NursingPlanServiceImpl extends ServiceImpl<NursingPlanMapper, Nursi
      * @return 结果
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public int deleteNursingPlanById(Long id)
     {
+        // 删除护理计划关联的护理项目
+        nursingProjectPlanMapper.deleteByNursingPlanId(id);
+        // 删除护理计划
         return removeById(id) ? 1 : 0;
     }
 }
